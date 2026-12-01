@@ -112,7 +112,6 @@ Before we can test for weak passwords, we first need to find out which valid use
 
 enum4linux -r target.ine.local\\
 
-Use code with caution.
 
 **Flag & Concept Explained:**
 
@@ -136,7 +135,7 @@ Looking at the output under the Unix User SID (`S-1-22-1`), `enum4linux` reveale
 
 Next, I checked the `/root/Desktop/wordlists/` directory to see what password lists were available on the attack machine:
 
-ls /root/Desktop/wordlists/\\
+ls /root/Desktop/wordlists/
 
 Use code with caution.
 
@@ -182,7 +181,7 @@ After running the module, Metasploit tested combinations of the usernames and pa
 
 **What's Next?**
 
-With valid credentials (`josh` / `purple`) in hand—and knowing from the hint that the user's private share shares the same name as their username the next step is to log into `//target.ine.local/josh` using `smbclient` and retrieve **Flag 2**.
+With valid credentials (`josh` / `purple`) in hand and knowing from the hint that the user's private share shares the same name as their username the next step is to log into `//target.ine.local/josh` using `smbclient` and retrieve **Flag 2**.
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/d84a2c29-3830-408a-92df-34368b79673c.png)
 
@@ -266,7 +265,6 @@ Using our username list (`name.txt`, which included `alice`) and `unix_passwords
 
 hydra -L /root/Desktop/wordlists/name.txt -P /root/Desktop/wordlists/unix_passwords.txt [ftp://target.ine.local:5554](ftp://target.ine.local:5554)\\
 
-Use code with caution.
 
 **Flags Explained:**
 
@@ -291,7 +289,7 @@ After logging into the FTP server (`ftp target.ine.local 5554`) as `alice` with 
 
 **Flag 4: SSH Pre-Authentication Banner Enumeration**
 
-**bjective for Flag 4:**
+**Objective for Flag 4:**
 
 > *"This is a warning meant to deter unauthorized users from logging in."*
 
