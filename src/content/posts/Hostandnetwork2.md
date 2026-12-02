@@ -1,6 +1,6 @@
 ---
 title: "EJPT Walkthrough: Host & Network Penetration Testing CTF 2"
-published: 2026-11-26
+published: 2026-12-02
 description: "EJPT Walkthrough: Host & Network Penetration Testing: System-Host Based Attacks CTF 2"
 tags: [CTF, Pentest, Privilege Escalation, ssh]
 category: CTF
