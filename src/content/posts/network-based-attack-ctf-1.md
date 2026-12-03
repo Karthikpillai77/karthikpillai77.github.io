@@ -6,8 +6,6 @@ tags: [CTF, Pentest, SMB, Pivoting]
 category: CTF
 ---
 
-Your post content here.
-
 Hey everyone! Welcome back to the fourth post in my eJPT walkthrough series, where we tackle a perimeter host (target1.ine.local) and pivot into a hidden internal file server. In this first part, we'll uncover a non standard diagnostic service, bypass its source port firewall filter using ncat, and capture Flag 1.
 
 **Objective for Task 1:**
