@@ -1,5 +1,5 @@
 ---
-title: "EJPT-Network Based Attacks CTF 1"
+title: "EJPT Walkthrough-Network Based Attacks CTF 1"
 published: 2026-12-03
 description: "EJPT-Network Based Attacks CTF 1"
 tags: [CTF, Pentest, SMB, Pivoting]
