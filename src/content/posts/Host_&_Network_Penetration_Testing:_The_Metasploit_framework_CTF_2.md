@@ -1,3 +1,11 @@
+---
+title: "Host & Network Penetration Testing: The Metasploit Framework CTF 2"
+published: 2026-13-12
+description: "Host & Network Penetration Testing: The Metasploit Framework CTF 2"
+tags: [CTF, Pentest, Privilege Escalation]
+category: CTF
+---
+
 Hey everyone! Welcome back to the eighth walkthrough in my eJPT series..
 
 **Objective for Flag 1:**
