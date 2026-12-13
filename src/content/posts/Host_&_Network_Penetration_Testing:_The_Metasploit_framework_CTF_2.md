@@ -1,6 +1,6 @@
 ---
 title: "Host & Network Penetration Testing: The Metasploit Framework CTF 2"
-published: 2026-13-12
+published: 2026-12-13
 description: "Host & Network Penetration Testing: The Metasploit Framework CTF 2"
 tags: [CTF, Pentest, Privilege Escalation]
 category: CTF
