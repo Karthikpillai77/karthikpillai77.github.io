@@ -149,7 +149,6 @@ I entered `guest` and `butterfly1` into the login form at [`http://target.ine.lo
 
 **Exploitation Results.**
 
-\
 Logging in redirected me to the **User Profile** where the third flag was listed under **Secret String**.
 
 FLAG3_296cc8277cae46bd88ec8b5987da33e3
@@ -186,7 +185,7 @@ admin' OR 1=1--
 
 **Exploitation Results:**
 
-\
+
 Clicking **Log In** successfully bypassed authentication and logged me into the **Admin Account** profile, revealing the fourth flag under **Secret String**.
 
 FLAG4_5fe007627e1d403b8233f67780de60bc
@@ -195,4 +194,3 @@ FLAG4_5fe007627e1d403b8233f67780de60bc
 
 Thanks for following along with this eJPT walkthrough.....
 
-\
