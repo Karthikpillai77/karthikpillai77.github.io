@@ -1,3 +1,11 @@
+---
+title: "Web Application Penetration Testing CTF 1"
+published: 2026-12-17
+description: "Web Application Penetration Testing CTF 1"
+tags: [CTF, Pentest, Privilege Escalation]
+category: CTF
+---
+
 Hey everyone! Welcome back to the twelfth walkthrough in my eJPT series...
 
 **Objective for Flag 1:**
