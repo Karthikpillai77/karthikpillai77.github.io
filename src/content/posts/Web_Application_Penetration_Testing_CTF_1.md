@@ -51,7 +51,6 @@ FLAG1_5fefc654ac9c4fb994940166e44fec6b
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/d6072363-67ef-4efa-a72b-e6308339f6f2.png)
 
-\
 
 **Objective for Flag 2:**
 
@@ -193,4 +192,3 @@ FLAG4_5fe007627e1d403b8233f67780de60bc
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/57ce4e49-10db-4938-9387-d49f9e7aab44.png)
 
 Thanks for following along with this eJPT walkthrough.....
-
