@@ -198,6 +198,6 @@ Inside was a cron entry running every minute (`* * * * *`) as `www-data` that ec
 
 - **Flag 4:** `FLAG4_8787ed85991c45d1a315862b8737eeb2`
 
-![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/c2166658-4874-408f-b17d-1029e7f7a986.png align="center")
+![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/c2166658-4874-408f-b17d-1029e7f7a986.png)
 
 Thanks for following along with this eighth eJPT walkthrough....
