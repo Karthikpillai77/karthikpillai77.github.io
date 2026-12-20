@@ -20,7 +20,7 @@ In this lab from the eJPT **Assessment Methodologies: Enumeration** module, we a
 
 **What is Nmap?**
 
-**Nmap (Network Mapper)** is an open-source network scanning tool used to discover hosts, open ports and running services on a network. Think of it as knocking on every door of a building to see which ones are unlocked and who answers behind them.
+**Nmap (Network Mapper)** is an open source network scanning tool used to discover hosts, open ports and running services on a network.
 
 **Initial Port Scan**
 
@@ -43,7 +43,7 @@ nmap -sV -p 445 target.ine.local
 **Flags Explained:**
 
 - `-sV`: **Service Version Detection.** Nmap probes the open port to determine the exact software name and version number.
-- `-p 445`: **Port Specification.** Tells Nmap to scan only port 445 instead of the default top 1,000 ports, making the scan much faster.
+- `-p 445`: **Port Specification.** Tells Nmap to scan only port 445 instead of the default top 1,000 ports making the scan much faster.
 
 The output confirmed the target was running **Samba smbd 4.6.2** on a Linux (Ubuntu) host.
 
@@ -53,21 +53,21 @@ The output confirmed the target was running **Samba smbd 4.6.2** on a Linux (Ubu
 
 **What is Samba?**
 
-**Samba** is an open-source implementation of the **SMB (Server Message Block)** protocol. It allows Linux and Unix systems to share files and printers seamlessly with Windows machines (and other Linux clients) over a network, typically operating over **TCP ports 139 and 445**.
+**Samba** is an open source implementation of the **SMB (Server Message Block)** protocol. It allows Linux and Unix systems to share files and printers seamlessly with Windows machines over a network, typically operating over **TCP ports 139 and 445**.
 
 **Listing Shares with** `smbclient`
 
-`smbclient` is a command-line FTP-like client used to communicate with SMB/Samba servers. Since the hint mentioned anonymous access, I attempted to list all available network shares without providing a password:
+`smbclient` is a command line FTP-like client used to communicate with SMB/Samba servers. Since the hint mentioned anonymous access, I attempted to list all available network shares without providing a password.
 
 smbclient -L target.ine.local -N
 
 **Flags Explained:**
 
 - `-L`: **List Shares.** Asks the server to display all available shared folders and resources.
-- `-N`: **No Password.** Suppresses the password prompt so we can test for anonymous (null session) access.
+- `-N`: **No Password.** Suppresses the password prompt so we can test for anonymous access.
 
 **What Happened:**\
-The output showed two default administrative shares (`print$` and `IPC$`), along with the server banner (`Samba, Ubuntu`). However, no custom user share showed up in the standard listing—which often means a share is **hidden** (or browseable is set to `no` in the Samba configuration).
+The output showed two default administrative shares (`print$` and `IPC$`), along with the server banner (`Samba, Ubuntu`). However, no custom user share showed up in the standard listing which often means a share is **hidden**.
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/b79f72d3-1791-4b73-a973-2231fa018505.png)
 
@@ -75,11 +75,11 @@ The output showed two default administrative shares (`print$` and `IPC$`), along
 
 **What is** `enum4linux`**?**
 
-`enum4linux` is a comprehensive Linux enumeration tool built specifically for extracting information from Windows and Samba systems. It automates queries for usernames, group memberships, workgroups, password policies, and shared folders.
+`enum4linux` is a  Linux enumeration tool built specifically for extracting information from Windows and Samba systems. It automates queries for usernames, group memberships, workgroups, password policies and shared folders.
 
 **Discovering the Hidden Share**
 
-Because `smbclient -L` did not show any custom shares, I used `enum4linux` with a wordlist to brute-force potential hidden share names:
+Because `smbclient -L` did not show any custom shares, I used `enum4linux` with a wordlist to brute force potential hidden share names.
 
 enum4linux -s /root/Desktop/wordlists/shares.txt target.ine.local
 
@@ -110,7 +110,7 @@ Now that we have confirmed the hidden share `pubfiles` exists and permits anonym
 
 Before we can test for weak passwords, we first need to find out which valid user accounts exist on the target machine. To do this, I used `enum4linux` with the `-r` flag.
 
-enum4linux -r target.ine.local\\
+enum4linux -r target.ine.local
 
 
 **Flag & Concept Explained:**
@@ -137,17 +137,15 @@ Next, I checked the `/root/Desktop/wordlists/` directory to see what password li
 
 ls /root/Desktop/wordlists/
 
-Use code with caution.
-
 The folder contained `unix_passwords.txt`. I saved the four discovered usernames (`josh`, `bob`, `nancy`, and `alice`) into a custom file named `name.txt` inside the same directory so I could run an automated login attack.
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/3e2d7dbd-75d3-40ff-ba4c-5b3184c3bcb9.png)
 
-**Step 3: Brute-Forcing SMB Credentials with Metasploit**
+**Step 3: Brute Forcing SMB Credentials with Metasploit**
 
 **What is Metasploit?**
 
-**Metasploit Framework (**`msfconsole`**)** is one of the most widely used penetration testing platforms. It includes thousands of pre-built modules for scanning, enumeration, brute-forcing, and exploitation.
+**Metasploit Framework (**`msfconsole`**)** is one of the most widely used penetration testing platforms. It includes thousands of pre built modules for scanning, enumeration, brute-forcing and exploitation.
 
 To find which user had a weak password, I loaded Metasploit's SMB login scanner module.
 
@@ -173,7 +171,7 @@ Options Explained:
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/cfd4b902-d18a-4e96-8f14-f0bdadb780dc.png)
 
-**Brute-Force Results**
+**Brute Force Results**
 
 After running the module, Metasploit tested combinations of the usernames and passwords until it found a valid match:
 
@@ -191,9 +189,7 @@ With valid credentials (`josh` / `purple`) in hand and knowing from the hint tha
 
 After logging into `josh`'s Samba share using the credentials `josh:purple` and downloading `flag2.txt`, I read the file on my local machine:
 
-cat flag2.txt\\
-
-Use code with caution.
+cat flag2.txt
 
 Inside `flag2.txt`, we captured **Flag 2** (`FLAG2{c03914a1a70f4b2f9fe79f07b702d69d}`) along with a crucial hint for our next target:
 
@@ -209,11 +205,11 @@ Inside `flag2.txt`, we captured **Flag 2** (`FLAG2{c03914a1a70f4b2f9fe79f07b702d
 
 **What is FTP?**
 
-**FTP (File Transfer Protocol)** is a standard network protocol used to transfer files between a client and a server. By default, FTP runs on **TCP port 21**, which did not show up in our initial top-1,000 port scan meaning the administrator likely moved it to a non-standard port.
+**FTP (File Transfer Protocol)** is a standard network protocol used to transfer files between a client and a server. By default, FTP runs on **TCP port 21**, which did not show up in our initial top-1,000 port scan meaning the administrator likely moved it to a non standard port.
 
 To find where FTP was hiding, I ran a full all-ports scan with Nmap:
 
-nmap -p- -sV target.ine.local\\
+nmap -p- -sV target.ine.local
 
 **Flags Explained:**
 
@@ -221,7 +217,7 @@ nmap -p- -sV target.ine.local\\
 - `-sV`: **Service Version Detection.** Identifies the exact service and version running on any open ports discovered.
 
 **Results:**\
-In addition to ports 22, 139, and 445, Nmap uncovered a hidden service running on a high port:
+In addition to ports 22, 139, and 445, Nmap uncovered a hidden service running on a port:
 
 - **Port 5554 (FTP):** `vsftpd 2.0.8 or later`
 
@@ -231,11 +227,11 @@ In addition to ports 22, 139, and 445, Nmap uncovered a hidden service running o
 
 **What is Netcat?**
 
-**Netcat (**`nc`**)** is known as the "Swiss Army knife" of networking. It reads and writes data across network connections using TCP or UDP, making it ideal for connecting directly to open ports and reading service welcome messages (known as **banner grabbing**).
+**Netcat (**`nc`**)** is known as the "Swiss Army knife" of networking. It reads and writes data across network connections using TCP or UDP.
 
 Following the hint to *"check the banner,"* I connected to port `5554` using Netcat:
 
-nc -nv 192.100.91.3 5554\\
+nc -nv 192.100.91.3 5554
 
 **Flags Explained:**
 
@@ -244,7 +240,6 @@ nc -nv 192.100.91.3 5554\\
 
 **The Banner Clue:**
 
-\
 As soon as Netcat connected, the server printed a revealing welcome banner:
 
 > `220 Welcome to blah FTP service. Reminder to users, specifically ashley, alice and amanda to change their weak passwords immediately!!!`
@@ -257,13 +252,13 @@ This banner handed us three target usernames with weak passwords: `ashley`, `ali
 
 **What is Hydra?**
 
-**THC-Hydra** is a fast, parallelized network login cracker that supports dozens of protocols—including FTP, SSH, SMB, and HTTP. It systematically tests combinations of usernames and passwords against a target service until it finds a valid login.
+**THC-Hydra** is a fast, parallelized network login cracker that supports dozens of protocols including FTP, SSH, SMB and HTTP. It systematically tests combinations of usernames and passwords against a target service until it finds a valid login.
 
 Using our username list (`name.txt`, which included `alice`) and `unix_passwords.txt`, I launched Hydra against the FTP service on port `5554`:
 
 **bash**
 
-hydra -L /root/Desktop/wordlists/name.txt -P /root/Desktop/wordlists/unix_passwords.txt [ftp://target.ine.local:5554](ftp://target.ine.local:5554)\\
+hydra -L /root/Desktop/wordlists/name.txt -P /root/Desktop/wordlists/unix_passwords.txt [ftp://target.ine.local:5554](ftp://target.ine.local:5554)
 
 
 **Flags Explained:**
@@ -272,7 +267,7 @@ hydra -L /root/Desktop/wordlists/name.txt -P /root/Desktop/wordlists/unix_passwo
 - `-P <file>`: **Password List.** Specifies the wordlist of passwords to try (`unix_passwords.txt`).
 - [`ftp://target.ine.local:5554`](ftp://target.ine.local:5554): **Target Protocol & Port.** Tells Hydra to use the `ftp` protocol against `target.ine.local` on custom port `5554`.
 
-**Brute-Force Results:**\
+**Brute-Force Results:**
 Hydra quickly found a valid login for `alice`:
 
 - **Valid FTP Credentials:** `alice : pretty`
@@ -299,7 +294,7 @@ After logging into the FTP server (`ftp target.ine.local 5554`) as `alice` with 
 
 **What is SSH?**
 
-**SSH (Secure Shell)** is a cryptographic network protocol used to securely access and manage remote machines over a command-line interface. By default, SSH operates on **TCP port 22**, which we discovered during our very first Nmap scan.
+**SSH (Secure Shell)** is a cryptographic network protocol used to securely access and manage remote machines over a command line interface. By default, SSH operates on **TCP port 22**, which we discovered during our very first Nmap scan.
 
 **Why the Clue Pointed to SSH**
 
