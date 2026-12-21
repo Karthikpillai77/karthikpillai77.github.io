@@ -8,7 +8,7 @@ category: CTF
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/08c2a2f3-7cb4-43a8-95b5-2c985521395a.png)
 
-Hey everyone! Welcome back to the third post in my eJPT walkthrough series, where we dive into system and host-based exploitation across two target machines (`target1.ine.local` and `target2.ine.local`).
+Hey everyone! Welcome back to the third post in my eJPT walkthrough series, where we dive into system and host based exploitation across two target machines (`target1.ine.local` and `target2.ine.local`).
 
 **Objective for Flag 1:**
 
@@ -16,18 +16,18 @@ Hey everyone! Welcome back to the third post in my eJPT walkthrough series, wher
 
 **Step 1: Scanning** `target1.ine.local` **with Nmap**
 
-To see what services were exposed on `target1.ine.local` (`192.190.209.3`), I started with a service version and default script scan:
+To see what services were exposed on `target1.ine.local` (`192.190.209.3`), I started with a service version and default script scan.
 
 nmap -sC -sV target1.ine.local
 
 **Flags Explained:**
 
-- `-sC`: **Default Script Scan.** Runs Nmap's safe built-in NSE scripts to gather additional service details (like HTTP page titles and allowed methods).
+- `-sC`: **Default Script Scan.** Runs Nmap's safe built-in NSE scripts to gather additional service details.
 - `-sV`: **Service Version Detection.** Identifies the exact software and version running on open ports.
 
 **Results:**
 
-**Port 80 (HTTP):** Running **Apache httpd 2.4.6 (Unix)** with the page title **"Browser Detector"**.
+**Port 80 (HTTP):** Running **Apache httpd 2.4.6 (Unix)** .
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/bf025d5a-a302-43ba-aa68-3f4504f8fcd0.png)
 
@@ -37,7 +37,7 @@ Next, I opened [`http://192.190.209`](http://192.190.209) in the browser and ins
 
 **What is a** `.cgi` **File & Why Does It Matter?**
 
-**CGI (Common Gateway Interface)** scripts allow web servers like Apache to run external programs or shell scripts (such as Bash scripts) to generate dynamic web pages. On older Linux/Apache setups, CGI scripts that invoke Bash are classic targets for the **Shellshock vulnerability (CVE-2014-6271)**—a critical flaw where Bash accidentally executes arbitrary commands injected inside HTTP headers (like `User-Agent`)
+**CGI (Common Gateway Interface)** scripts allow web servers like Apache to run external programs or shell scripts (such as Bash scripts) to generate dynamic web pages. On older Linux/Apache setups, CGI scripts that invoke Bash are classic targets for the **Shellshock vulnerability (CVE-2014-6271)** a critical flaw where Bash accidentally executes arbitrary commands injected inside HTTP headers (like `User-Agent`)
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/fc70b783-993a-4ddf-a708-529a0ec86d8f.png)
 
@@ -67,7 +67,7 @@ run
 - `TARGETURI`: **Target CGI Path.** Points the exploit directly to `/browser.cgi`.
 - `LHOST`: **Local Host.** Sets our Kali machine's IP address (`192.190.209.2`) so the reverse shell knows where to connect back.
 
-![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/e9f59578-0433-4af0-a407-679a1c6c8a53.png align="center")
+![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/e9f59578-0433-4af0-a407-679a1c6c8a53.png)
 
 **Getting a Meterpreter Shell**
 
@@ -77,7 +77,7 @@ Running the exploit succeeded immediately, opening **Meterpreter session 1** on 
 
 **What is Meterpreter?**
 
-**Meterpreter** is an advanced, in-memory payload provided by Metasploit that gives you an interactive command-line interface on a compromised system—letting you browse directories (`ls`), read files (`cat`), and run system commands cleanly without touching disk.
+**Meterpreter** is an advanced, in memory payload provided by Metasploit that gives you an interactive command-line interface on a compromised system letting you browse directories, read files, and run system commands cleanly without touching disk.
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/375dbcfa-666b-4b1c-93b8-e8e3eb767108.png)
 
@@ -93,9 +93,9 @@ Running the exploit succeeded immediately, opening **Meterpreter session 1** on 
 
 Because we already had an active Meterpreter shell on `target1.ine.local`, we didn't need to re-exploit anything. Using Meterpreter's `cd` command, I navigated step-by-step into Apache's web root directory (`/opt/apache/htdocs/`):
 
-cd opt/\
-cd apache/\
-cd htdocs/\
+cd opt
+cd apache
+cd htdocs
 
 **Step 2: Discovering the Hidden** `.flag.txt` **File**
 
@@ -125,11 +125,11 @@ nmap -sC -sV target2.ine.local
 
 `libssh` is a popular C library that implements the SSH protocol. Versions `0.6` through `0.8.3` suffer from a famous authentication bypass vulnerability (**CVE-2018-10933**), where an attacker can send a `SSH2_MSG_USERAUTH_SUCCESS` message instead of a normal login request tricking the server into believing authentication has already succeeded without requiring a password or SSH key.
 
-![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/2835b52f-b3c6-405a-baf3-455a3fc441f2.png align="center")
+![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/2835b52f-b3c6-405a-baf3-455a3fc441f2.png)
 
 **Step 2: Searching & Configuring the** `libssh_auth_bypass` **Module**
 
-Inside `msfconsole`, I searched for `libssh` modules and selected the authentication bypass scanner:
+Inside `msfconsole`, I searched for `libssh` modules and selected the authentication bypass scanner
 
 search libssh
 
@@ -165,7 +165,7 @@ sessions 2
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/930e4766-3383-4b64-bc10-27e8fa4571b3.png)
 
-Once inside the target's `sh-5.2$` shell, I navigated into the `user` home directory, listed its contents and read `flag.txt`
+Once inside the target's shell, I navigated into the `user` home directory, listed its contents and read `flag.txt`
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/07d49efa-367c-4cb6-8e56-1779261eaf1a.png)
 
@@ -193,7 +193,7 @@ Along with `flag.txt`, there were two binaries owned by `root`:
 
 **What is an SUID Binary?**
 
-**SUID (Set Owner User ID)** is a special Linux file permission (shown as an `s` instead of an `x` in the owner's execute slot). When any user runs an SUID binary, the program executes with the **privileges of the file's owner** (`root` in this case)—making misconfigured SUID binaries a classic privilege escalation vector.
+**SUID (Set Owner User ID)** is a special Linux file permission (shown as an `s` instead of an `x` in the owner's execute slot). When any user runs an SUID binary, the program executes with the **privileges of the file's owner** (`root` in this case) making misconfigured SUID binaries a classic privilege escalation vector.
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/9024f5ba-a9ce-4143-b466-1e5f37f3be67.png)
 
@@ -247,7 +247,7 @@ Execute `./welcome` to get a `root` shell.
 
 ./welcome
 
-As soon as `./welcome` ran, it executed our hijacked `greetings` binary (`/bin/bash`) with `root` privileges dropping us straight into a `[root@target2 ~]#` prompt!
+As soon as `./welcome` ran, it executed our hijacked `greetings` binary (`/bin/bash`) with `root` privileges.
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/43d8874d-bb9b-4909-b1be-d7458019396f.png)
 
