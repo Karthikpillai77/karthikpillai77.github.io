@@ -6,7 +6,7 @@ tags: [CTF, Pentest, SMB, Pivoting]
 category: CTF
 ---
 
-Hey everyone! Welcome back to the fourth post in my eJPT walkthrough series, where we tackle a perimeter host (target1.ine.local) and pivot into a hidden internal file server. In this first part, we'll uncover a non standard diagnostic service, bypass its source port firewall filter using ncat, and capture Flag 1.
+Hey everyone! Welcome back to the fourth post in my eJPT walkthrough series..
 
 **Objective for Task 1:**
 
@@ -22,7 +22,7 @@ nmap -sV -sC -p- target1.ine.local
 
 - `-sV`: **Service Version Detection.** Identifies the exact software and version running on open ports.
 - `-sC`: **Default Script Scan.** Runs safe built-in NSE scripts to grab banners and service details.
-- `-p-`: **Scan All Ports.** Scans all **65,535** TCP ports instead of just the default top 1,000.
+- `-p-`: **Scan All Ports.** Scans all **65,535** TCP ports.
 
 **Results:**
 
@@ -105,7 +105,7 @@ nmap -p161 -sV -sU target1.ine.local
 
 **Step 2: Brute-Forcing the SNMP Community String**
 
-To recover the non default community string the server expects, I ran Nmap's built in `snmp-brute` script against UDP port 161:
+To recover the non default community string the server expects, I ran Nmap's built in `snmp-brute` script against UDP port 161.
 
 nmap -p161 -sV -sU --script=snmp-brute target1.ine.local
 
@@ -166,11 +166,11 @@ There are three SNMP versions:
 • SNMPv3 (-v3): Uses encrypted usernames and passwords instead of a simple community string. How we knew to use -v2c:
 
 1. In Task 1's diagnostic banner, we saw mgmt: SNMP(v1) enabled on this host, and snmp-brute recovered a single community string (mngt) which proves the server uses community-string authentication (v1/v2c) rather than v3 user accounts.
-2. Since almost all modern net-snmp daemons supporting community strings accept v2c alongside v1 (and v2c is faster and supports 64-bit counters and extended MIB trees cleanly), -v2c is the standard default choice in penetration testing whenever you have a valid community string!
+2. Since almost all modern net-snmp daemons supporting community strings accept v2c alongside v1, -v2c is the standard default choice in penetration testing whenever you have a valid community string!
 
 **Why Did We Use** `1.3.6.1.2.1.1` **and** `1.3.6.1.4.1.8072.1.3.2`**?**
 
-In SNMP, information is organized like a massive upside down folder tree, and every folder has a numeric address called an **OID (Object Identifier)**. Instead of dumping thousands of network statistics, pentesters and CTF players target specific high value OIDs first:
+In SNMP, information is organized like a massive upside down folder tree, and every folder has a numeric address called an **OID (Object Identifier)**. Instead of dumping thousands of network statistics, pentesters and CTF players target specific high value OIDs first.
 
 - `1.3.6.1.2.1.1` **(The "System Info" Branch):**
   - **What it is:** The standard MIB-2 `system` branch present on almost every SNMP enabled device.
@@ -195,16 +195,16 @@ And when it says some shares are available *"with no authentication at all,"* it
 
 **Step 1: Listing Available SMB Shares Anonymously**
 
-To see what shares were hosted on `192.232.88.3` without logging in, I ran `smbclient` with the `-L` and `-N` flags:
+To see what shares were hosted on `192.232.88.3` without logging in, I ran `smbclient` with the `-L` and `-N` flags
 
 smbclient -L //192.232.88.3 -N
 
 **Flags Explained:**
 
 - `-L`: **List Shares.** Queries the server for all available network shares.
-- `-N`: **No Password.** Suppresses the password prompt to test anonymous (null session) access.
+- `-N`: **No Password.** Suppresses the password prompt to test anonymous access.
 
-**Results:**\
+**Results:**
 Along with the standard `IPC$` administrative share, the server listed two custom disk shares:
 
 - `public` *(Comment: Public Staff Notices)* — Readable without a password.
@@ -216,9 +216,9 @@ Along with the standard `IPC$` administrative share, the server listed two custo
 
 Next, I connected directly to the `public` share using anonymous access (`-N`), listed the files inside using `ls`, and downloaded `notice_to_staff.txt` with `get`:
 
-smbclient //192.232.88.3/public -N\
+smbclient //192.232.88.3/public -N
 
-Inside the interactive `smb: \>` prompt:
+Inside the interactive prompt:
 
 ls
 
@@ -235,7 +235,7 @@ Back on my Kali terminal, I read the downloaded file using `cat`:
 What We Found:
 
 1. Confirmation for Later: The notice confirmed that the restricted backup share requires credentialed access (Backup Operators: use the restricted 'backup' share), tying together our svc_backup clue from Task 2.
-2. Flag 3 Token: • Flag 3: Flag3_4ca9a907cb71447d926d459b19fc6b2b
+• Flag 3: Flag3_4ca9a907cb71447d926d459b19fc6b2b
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/a9b3c85e-3ab1-4bb6-b9d3-afa5cc461a50.png)
 
@@ -304,7 +304,7 @@ hydra -L /root/uname.txt -P /usr/share/metasploit-framework/data/wordlists/unix_
 - `-P <wordlist>`: Tests common passwords from `unix_passwords.txt`.
 - `smb`: Targets the SMB service on port `445`.
 
-**Brute-Force Results:**\
+**Brute-Force Results:**
 Hydra quickly cracked the password for `svc_backup`:
 
 - **Valid Credentials:** `svc_backup : chocolate`
@@ -317,7 +317,7 @@ With `svc_backup:chocolate`in hand, I authenticated to the restricted `backup` s
 
 smbclient //192.232.88.3/backup -U 'svc_backup'
 
-Inside the `smb: \>` prompt, I listed the directory contents (`ls`) and downloaded `backup_notes.txt` (`get`):
+Inside the prompt, I listed the directory contents (`ls`) and downloaded `backup_notes.txt` (`get`).
 
 ls
 
@@ -358,7 +358,7 @@ This told us two critical things:
 - We can log directly into `target1.ine.local` over SSH as
 
   `svc_backup:chocolate`.
-- Because `target2.ine.local` (`FILE02`) sits on an isolated internal subnet and only trusts traffic coming from `target1.ine.local`, we need to **pivot** through `target1.ine.local` using an SSH SOCKS proxy!
+- Because `target2.ine.local` (`FILE02`) sits on an isolated internal subnet and only trusts traffic coming from `target1.ine.local`, we need to **pivot** through `target1.ine.local` using an SSH SOCKS proxy.
 
 **Step 1: Logging Into** `target1.ine.local` **via SSH & Discovering the Internal Network**
 
@@ -436,14 +436,14 @@ proxychains smbclient -L //192.243.48.3/ -N
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/b66f0d0b-129a-426e-8b2c-0e44cee7f95c.png)
 
-\
+
 **Step 4: Accessing** `dropbox` **& Downloading** `README.txt`
 
 Finally, I connected to the unauthenticated `dropbox` share through `proxychains`, listed its contents (`LS`), and downloaded `README.txt` (`get`):
 
 proxychains smbclient [//192.243.48.3/dropbox](//192.243.48.3/dropbox) -N
 
-Inside the `smb: \>` prompt:
+Inside the prompt:
 
 ls
 
@@ -451,7 +451,7 @@ get README.txt
 
 exit
 
-Reading `README.txt` locally with `cat README.txt` revealed the final token (**Flag 5**) on the internal file server!
+Reading `README.txt` locally with `cat README.txt` revealed the final token (**Flag 5**) on the internal file server.
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/36c7c1d7-9564-4bd8-9191-c85eaf548fdd.png)
 
@@ -488,7 +488,7 @@ proxychains smbclient [//192.243.48.3/sql-backups](//192.243.48.3/sql-backups) -
 
 **Step 2: Downloading** `db_export.txt` **& Capturing Flag 6**
 
-Once authenticated to the `smb: \>` prompt, I listed the share contents (`ls`), downloaded `db_export.txt` (`get`), and exited the session (`exit`):
+Once authenticated to the prompt, I listed the share contents (`ls`), downloaded `db_export.txt` (`get`), and exited the session (`exit`):
 
 ls
 
