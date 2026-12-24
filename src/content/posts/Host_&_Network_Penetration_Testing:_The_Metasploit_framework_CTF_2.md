@@ -14,7 +14,7 @@ Hey everyone! Welcome back to the eighth walkthrough in my eJPT series..
 
 **Step 1: Scanning** `target1.ine.local` **with Nmap**
 
-To see what services were running on `target1.ine.local` (`192.229.187.3`), I started with a service version scan.
+To see what services were running on `target1.ine.local`, I started with a service version scan.
 
 nmap -sV target1.ine.local
 
@@ -81,7 +81,7 @@ rsync -av rsync://target1.ine.local/backupwscohen/ ./rsync_files/
 
 **Flags Explained:**
 
-- `-a`: **Archive Mode.** Preserves file permissions, timestamps, and subdirectories recursively while syncing.
+- `-a`: **Archive Mode.** Preserves file permissions, timestamps and subdirectories recursively while syncing.
 - `-v`: **Verbose Output.** Prints the name of every file being transferred in real time.
 - `./rsync_files/`: **Local Destination.**
 
@@ -107,7 +107,7 @@ Next, I moved into `rsync_files/`, listed the downloaded files, and checked `pii
 
 **Step 1: Scanning** `target2.ine.local` **& Fingerprinting Roxy-WI**
 
-Pivoting to the second target host (`target2.ine.local` / `192.229.187.4`), I started with a service version scan using Nmap.
+Pivoting to the second target host (`target2.ine.local`), I started with a service version scan using Nmap.
 
 nmap -sV target2.ine.local
 
@@ -120,7 +120,7 @@ nmap -sV target2.ine.local
 
 ![](https://cdn.hashnode.com/uploads/covers/6afe9176ea699cf3085ebd20/909ec95f-a34f-4104-91a3-9fce85a63394.png)
 
-Opening [`http://target2.ine.local`](http://ine.local) in the browser confirmed the exact web application running on the server: **Roxy-WI** (*"Welcome to Roxy-WI"*).
+Opening [`http://target2.ine.local`](http://target2.ine.local) in the browser confirmed the exact web application running on the server: **Roxy-WI** (*"Welcome to Roxy-WI"*).
 
 **What is Roxy-WI?**
 
