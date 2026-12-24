@@ -1,3 +1,11 @@
+---
+title: "PIVOTING"
+published: 2026-12-25
+description: "PIVOTING"
+tags: [CTF, Pivoting]
+category: CTF
+---
+
 Hey everyone! Welcome back to another walkthrough in my eJPT series. Today, we are looking at **Pivoting** using one compromised machine as a stepping stone to reach another internal target on the network.
 
 **Step 1: Checking Target Reachability with Ping**
